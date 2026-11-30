@@ -7,14 +7,18 @@ public class Gamepads {
     private static final double DEADZONE = 0.05;
 
     private double forward, strafe, turn;
-    private boolean slowMode, resetPressed, resetWasPressed, intake, shooter, turretAngleUP, turretAngleDown;
+    private boolean slowMode, resetPressed, resetWasPressed, intake, newIntake, intakeReverse, turretAngleUP, turretAngleDown;
+
+    private boolean shooter = true;
+    private boolean shooterWasPressed;
 
     public Gamepads(Gamepad gamepad1) {
         syncButtons(gamepad1);
     }
 
     public void syncButtons(Gamepad gamepad1) {
-        resetWasPressed = gamepad1.dpad_right;
+        resetWasPressed = gamepad1.left_bumper && gamepad1.right_bumper;
+        shooterWasPressed = gamepad1.b;
         resetPressed = false;
     }
 
@@ -23,8 +27,12 @@ public class Gamepads {
         strafe = deadzone(gamepad1.left_stick_x);
         turn = deadzone(gamepad1.right_stick_x);
         slowMode = gamepad1.touchpad;
-        intake = gamepad1.a;
-        shooter = gamepad1.b;
+        intake = gamepad1.square;
+        newIntake = gamepad1.a;
+        intakeReverse = gamepad1.triangle;
+        boolean shooterPressed = gamepad1.b;
+        if (shooterPressed && !shooterWasPressed) shooter = !shooter;
+        shooterWasPressed = shooterPressed;
         boolean pressed = gamepad1.left_bumper && gamepad1.right_bumper;
         resetPressed = pressed && !resetWasPressed;
         resetWasPressed = pressed;
@@ -39,6 +47,8 @@ public class Gamepads {
     public boolean justPressedHeadingReset() { return resetPressed; }
 
     public boolean isIntakeOn() { return intake; }
+    public boolean isNewIntakeOn() { return newIntake; }
+    public boolean isIntakeReversed() { return intakeReverse; }
 
     public boolean isShooterOn() { return shooter; }
 

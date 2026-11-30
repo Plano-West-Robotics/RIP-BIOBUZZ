@@ -27,7 +27,10 @@ public class RobotCentricDrive {
         double fr = (forward - strafe - turn) / denominator * speed;
         double bl = (forward - strafe + turn) / denominator * speed;
         double br = (forward + strafe - turn) / denominator * speed;
-        double intakeVal = gamepads.isIntakeOn() ? 1.0 : 0.0;
+        double intakeVal = gamepads.isIntakeReversed() ? -1.0
+                : gamepads.isIntakeOn() ? 1.0 : 0.0;
+        double newIntakeVal = gamepads.isIntakeReversed() ? -1.0
+                : gamepads.isNewIntakeOn() ? 1.0 : 0.0;
         double shooterVal = gamepads.isShooterOn() ? 1.0 : 0.0;
 
         if (gamepads.turretUpPresssed()) {
@@ -37,6 +40,6 @@ public class RobotCentricDrive {
         }
 
         angle = Math.max(0.0, Math.min(1.0, angle));
-        motors.setPower(fl, fr, bl, br, intakeVal, shooterVal, angle);
+        motors.setPower(fl, fr, bl, br, intakeVal, newIntakeVal, shooterVal, angle);
     }
 }
