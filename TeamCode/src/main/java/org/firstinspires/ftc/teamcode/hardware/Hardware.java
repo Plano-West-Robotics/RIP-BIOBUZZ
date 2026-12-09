@@ -1,5 +1,8 @@
 package org.firstinspires.ftc.teamcode.hardware;
 
+import androidx.collection.LongSparseArray;
+
+import com.pedropathing.drivetrain.Drivetrain;
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.IMU;
@@ -13,6 +16,8 @@ public class Hardware {
 
     public final DrivetrainMotors drivetrainMotors;
     public final IMU imu;
+    public LongSparseArray<Object> hardwareMap;
+    public Drivetrain drivetrain;
 
     public Hardware(HardwareMap hardwareMap) {
         drivetrainMotors = new DrivetrainMotors(hardwareMap);

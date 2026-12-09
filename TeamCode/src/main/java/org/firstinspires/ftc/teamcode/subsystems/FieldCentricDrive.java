@@ -10,14 +10,14 @@ import org.firstinspires.ftc.teamcode.hardware.Hardware;
 public class FieldCentricDrive {
 
     private static final double NORMAL_SPEED = 1.0;
-    private static final double SLOW_SPEED = 0.5;
+    //private static final double SLOW_SPEED = 0.5;
     private static final double TURN_MULTIPLIER = 0.85;
 
     private final DrivetrainMotors motors;
     private final IMU imu;
     private double heading, fl, fr, bl, br;
     private double angle = 0;
-    private boolean slowMode;
+    //private boolean slowMode;
 
     public FieldCentricDrive(Hardware hardware) {
         motors = hardware.drivetrainMotors;
@@ -32,8 +32,8 @@ public class FieldCentricDrive {
         double turn = gamepads.getTurn() * TURN_MULTIPLIER;
         double robotStrafe = strafe * Math.cos(-heading) - forward * Math.sin(-heading);
         double robotForward = strafe * Math.sin(-heading) + forward * Math.cos(-heading);
-        slowMode = gamepads.isSlowMode();
-        double speed = slowMode ? SLOW_SPEED : NORMAL_SPEED;
+        //slowMode = gamepads.isSlowMode();
+        double speed =  NORMAL_SPEED;
         double denominator = Math.max(
                 Math.abs(robotForward) + Math.abs(robotStrafe) + Math.abs(turn), 1.0);
         fl = (robotForward + robotStrafe + turn) / denominator * speed;
@@ -50,7 +50,7 @@ public class FieldCentricDrive {
         }
 
         angle = Math.max(0.0, Math.min(1.0, angle));
-        motors.setPower(fl, fr, bl, br, intakeVal, shooterVal, angle);
+        motors.setPower(fl, fr, bl, br, intakeVal, shooterVal);
     }
 
     public void resetHeading() {
@@ -58,9 +58,6 @@ public class FieldCentricDrive {
     }
 
     public void addTelemetry(Telemetry telemetry) {
-//        telemetry.addData("Mode", slowMode ? "Field-centric slow" : "Field-centric");
-//        telemetry.addData("Heading (degrees)", "%.1f", Math.toDegrees(heading));
-//        telemetry.addData("Front L / R", "%.2f / %.2f", fl, fr);
-//        telemetry.addData("Back L / R", "%.2f / %.2f", bl, br);
+
     }
 }
