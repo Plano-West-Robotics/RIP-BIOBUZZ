@@ -26,7 +26,7 @@ public class Gamepads {
         forward = deadzone(-gamepad1.left_stick_y);
         strafe = deadzone(gamepad1.left_stick_x);
         turn = deadzone(gamepad1.right_stick_x);
-        slowMode = gamepad1.touchpad;
+        slowMode = gamepad1.guide;
         intake = gamepad1.square;
         newIntake = gamepad1.a;
         intakeReverse = gamepad1.triangle;
