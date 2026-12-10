@@ -1,11 +1,10 @@
 package org.firstinspires.ftc.teamcode.hardware;
 
-import androidx.collection.LongSparseArray;
-
-import com.pedropathing.drivetrain.Drivetrain;
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.IMU;
+
+import org.firstinspires.ftc.teamcode.subsystems.Drivetrain;
 
 public class Hardware {
     // Set these to match the REV Hub mounting orientation on the robot.
@@ -14,13 +13,11 @@ public class Hardware {
     private static final RevHubOrientationOnRobot.UsbFacingDirection USB_DIRECTION =
             RevHubOrientationOnRobot.UsbFacingDirection.FORWARD;
 
-    public final DrivetrainMotors drivetrainMotors;
+    public final Drivetrain drivetrain;
     public final IMU imu;
-    public LongSparseArray<Object> hardwareMap;
-    public Drivetrain drivetrain;
 
     public Hardware(HardwareMap hardwareMap) {
-        drivetrainMotors = new DrivetrainMotors(hardwareMap);
+        drivetrain = new Drivetrain(hardwareMap);
         imu = hardwareMap.get(IMU.class, "imu");
         RevHubOrientationOnRobot orientation =
                 new RevHubOrientationOnRobot(LOGO_DIRECTION, USB_DIRECTION);
@@ -30,6 +27,6 @@ public class Hardware {
     }
 
     public void stop() {
-        drivetrainMotors.stop();
+        drivetrain.stop();
     }
 }

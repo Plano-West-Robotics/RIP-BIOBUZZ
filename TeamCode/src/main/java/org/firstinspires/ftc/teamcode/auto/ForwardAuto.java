@@ -1,46 +1,41 @@
 package org.firstinspires.ftc.teamcode.auto;
 
-import static com.pedropathing.ivy.commands.Commands.waitMs;
-
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.util.ElapsedTime;
-import org.firstinspires.ftc.teamcode.hardware.DrivetrainMotors;
-import org.firstinspires.ftc.teamcode.core.control.Gamepads;
+
+import org.firstinspires.ftc.teamcode.subsystems.Drivetrain;
 
 @Autonomous(name = "JUST MOVE", group = "Auto")
 public class ForwardAuto extends OpMode {
-
     private static final double MOVE_TIME_MS = 400;
+    private static final double DRIVE_POWER = 0.5;
 
-
-    private DrivetrainMotors motors;
-    private int stage;
-    private Gamepads gamepads;
+    private final ElapsedTime timer = new ElapsedTime();
+    private Drivetrain drivetrain;
 
     @Override
     public void init() {
-        motors = new DrivetrainMotors(hardwareMap);
-        gamepads = new Gamepads(gamepad1);
+        drivetrain = new Drivetrain(hardwareMap);
     }
 
     @Override
     public void start() {
-        stage = 0;
-        gamepads.syncButtons(gamepad1);
-
+        timer.reset();
+        drivetrain.setPower(DRIVE_POWER, DRIVE_POWER, DRIVE_POWER, DRIVE_POWER);
     }
 
     @Override
     public void loop() {
-        gamepads.update(gamepad1);
-        motors.setPower(0.5, 0.5, 0.5, 0.5, 0, 0);
-        waitMs(MOVE_TIME_MS);
-        motors.setPower(0, 0, 0, 0, 0, 0);
+        if (timer.milliseconds() >= MOVE_TIME_MS) {
+            drivetrain.stop();
+        }
     }
+
     @Override
-    public void stop () {
-        if (motors != null) motors.stop();
+    public void stop() {
+        if (drivetrain != null) {
+            drivetrain.stop();
+        }
     }
 }
-

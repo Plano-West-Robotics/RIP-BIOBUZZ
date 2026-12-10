@@ -9,10 +9,15 @@ public class Gamepads {
     private double forward, strafe, turn;
     private boolean slowMode, resetPressed, resetWasPressed, intake, newIntake, intakeReverse, turretAngleUP, turretAngleDown;
 
-    private boolean shooter = true;
+    private boolean shooter;
     private boolean shooterWasPressed;
 
     public Gamepads(Gamepad gamepad1) {
+        this(gamepad1, true);
+    }
+
+    public Gamepads(Gamepad gamepad1, boolean shooterStartsOn) {
+        shooter = shooterStartsOn;
         syncButtons(gamepad1);
     }
 

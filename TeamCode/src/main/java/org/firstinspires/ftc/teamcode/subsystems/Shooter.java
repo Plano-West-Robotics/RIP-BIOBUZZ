@@ -48,6 +48,14 @@ public class Shooter {
         shooter.setPower(power);
     }
 
+    public void setGateOpen(boolean open) {
+        if (open) {
+            openGate();
+        } else {
+            closeGate();
+        }
+    }
+
     public void stop() {
         shooter.setPower(0);
         intake.stop();

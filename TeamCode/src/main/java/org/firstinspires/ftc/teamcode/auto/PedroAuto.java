@@ -16,6 +16,7 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
+import org.firstinspires.ftc.teamcode.pedro.OpModeStorage;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 
@@ -40,6 +41,7 @@ public class PedroAuto extends LinearOpMode {
     private final Pose point3Start = poseFactory.of(57.9054, 135.2303, 270);
     private final Pose point3 = poseFactory.of(7.614, 116.6438, 0);
 
+    private static final boolean RED_ALLIANCE = true;
     private static final double INTAKE_POWER = 1.0;
 
     private Shooter shooter;
@@ -61,6 +63,7 @@ public class PedroAuto extends LinearOpMode {
 
     @Override
     public void runOpMode() {
+        OpModeStorage.autonomousEndPose = null;
         Scheduler.reset();
         follower = Constants.create(hardwareMap);
         if (follower == null) {
@@ -82,8 +85,10 @@ public class PedroAuto extends LinearOpMode {
                 Scheduler.execute();
             }
         } finally {
+            OpModeStorage.isRed = RED_ALLIANCE;
+            OpModeStorage.autonomousEndPose = follower.pose();
+            follower.stop();
             shooter.stop();
-            intake.stop();
         }
     }
 
@@ -92,10 +97,7 @@ public class PedroAuto extends LinearOpMode {
     }
 
     private Command stopMechanisms() {
-        return instant(() -> {
-            shooter.stop();
-            intake.stop();
-        });
+        return instant(shooter::stop);
     }
 
     public Path path1() {
