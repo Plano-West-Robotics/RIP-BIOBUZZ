@@ -57,7 +57,5 @@ public class FieldCentricDrive {
         imu.resetYaw();
     }
 
-    public void addTelemetry(Telemetry telemetry) {
 
-    }
 }

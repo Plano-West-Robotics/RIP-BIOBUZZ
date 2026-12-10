@@ -6,22 +6,20 @@ import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
-/**
- * Positional-servo turret controller. Servo endpoints and yaw range must be tuned for the robot.
- */
+
 public class Turret {
     public static double MIN_SERVO_POSITION = 0.1;
     public static double MAX_SERVO_POSITION = 0.9;
     public static double MAX_YAW_RADIANS = Math.PI / 2;
 
-    private final Servo leftServo;
+    //private final Servo leftServo;
     private final Servo rightServo;
     private double targetYaw;
 
     public Turret(HardwareMap hardwareMap) {
-        leftServo = hardwareMap.get(Servo.class, "servoOne");
+        //leftServo = hardwareMap.get(Servo.class, "servoOne");
         rightServo = hardwareMap.get(Servo.class, "servoTwo");
-        leftServo.setDirection(Servo.Direction.FORWARD);
+        //leftServo.setDirection(Servo.Direction.FORWARD);
         rightServo.setDirection(Servo.Direction.REVERSE);
         setYaw(0);
     }
@@ -35,7 +33,7 @@ public class Turret {
         double normalizedYaw = (targetYaw / MAX_YAW_RADIANS + 1) / 2;
         double servoPosition = MIN_SERVO_POSITION
                 + normalizedYaw * (MAX_SERVO_POSITION - MIN_SERVO_POSITION);
-        leftServo.setPosition(servoPosition);
+        //leftServo.setPosition(servoPosition);
         rightServo.setPosition(servoPosition);
     }
 
@@ -63,7 +61,7 @@ public class Turret {
         double normalizedYaw = (clippedPosition - MIN_SERVO_POSITION)
                 / (MAX_SERVO_POSITION - MIN_SERVO_POSITION);
         targetYaw = (normalizedYaw * 2 - 1) * MAX_YAW_RADIANS;
-        leftServo.setPosition(clippedPosition);
+        //leftServo.setPosition(clippedPosition);
         rightServo.setPosition(clippedPosition);
     }
 

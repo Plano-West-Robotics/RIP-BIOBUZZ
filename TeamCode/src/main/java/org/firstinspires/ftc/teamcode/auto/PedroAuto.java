@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.auto;
 
 import com.pedropathing.api.Paths;
 import com.pedropathing.api.PoseFactory;
@@ -19,8 +19,8 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 
-@Autonomous(name = "RedPedro", group = "Auto")
-public class RedPedro extends LinearOpMode {
+@Autonomous(name = "PedroAuto", group = "Auto")
+public class PedroAuto extends LinearOpMode {
 
     private Follower follower;
 

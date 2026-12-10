@@ -9,7 +9,7 @@ import org.firstinspires.ftc.teamcode.hardware.DrivetrainMotors;
 import org.firstinspires.ftc.teamcode.core.control.Gamepads;
 
 @Autonomous(name = "JUST MOVE", group = "Auto")
-public class ShootAndForwardAuto extends OpMode {
+public class ForwardAuto extends OpMode {
 
     private static final double MOVE_TIME_MS = 400;
 

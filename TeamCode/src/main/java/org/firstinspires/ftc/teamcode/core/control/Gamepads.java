@@ -47,8 +47,8 @@ public class Gamepads {
     public boolean justPressedHeadingReset() { return resetPressed; }
 
     public boolean isIntakeOn() { return intake; }
-    public boolean isNewIntakeOn() { return newIntake; }
-    public boolean isIntakeReversed() { return intakeReverse; }
+//    public boolean isNewIntakeOn() { return newIntake; }
+//    public boolean isIntakeReversed() { return intakeReverse; }
 
     public boolean isShooterOn() { return shooter; }
 

@@ -4,7 +4,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.teamcode.subsystems.FieldCentricDrive;
 import org.firstinspires.ftc.teamcode.teleop.BaseTeleOp;
 
-@TeleOp(name = "BIOBUZZ Mecanum Starter", group = "Drive")
+@TeleOp(name = "BIOBUZZ Mecanum Starter", group = "COMP")
 public class MainComp extends BaseTeleOp {
     private FieldCentricDrive drive;
 
@@ -22,6 +22,5 @@ public class MainComp extends BaseTeleOp {
     @Override
     public void run() {
         drive.update(gamepads);
-        drive.addTelemetry(telemetry);
     }
 }
