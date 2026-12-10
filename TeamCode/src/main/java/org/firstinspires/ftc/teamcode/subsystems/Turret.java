@@ -13,8 +13,8 @@ public class Turret {
     public static double MAX_SERVO_POSITION = 0.9;
     public static double MAX_YAW_RADIANS = Math.PI / 2;
 
-    public static double MIN_ANGLE = Double.NaN, MAX_ANGLE = Double.NaN;
-    public static double SERVO_AT_MIN = Double.NaN, SERVO_AT_MAX = Double.NaN;
+    public static double MIN_ANGLE = -90.0, MAX_ANGLE = 90.0;
+    public static double SERVO_AT_MIN = 0.1, SERVO_AT_MAX = 0.9;
     public static double TURRET_FORWARD = -2.2, TURRET_LEFT = 0.0;
     public static double RED_A_X = 57.6, RED_A_Y = 59.2;
     public static double RED_B_X = 57.6, RED_B_Y = 82.0;
