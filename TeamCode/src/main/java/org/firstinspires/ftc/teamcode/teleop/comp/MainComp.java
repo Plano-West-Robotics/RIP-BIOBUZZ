@@ -37,7 +37,8 @@ public class MainComp extends BaseTeleOp {
         super.stop();
         if (shooter != null) {
             shooter.stop();
-        } else if (intake != null) {
+        }
+        if (intake != null) {
             intake.stop();
         }
     }

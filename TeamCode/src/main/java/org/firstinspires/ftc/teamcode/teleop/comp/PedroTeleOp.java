@@ -103,14 +103,18 @@ public class PedroTeleOp extends OpMode {
     }
 
     private void updateShooter() {
-        boolean shooterOn = gamepads.isShooterOn();
-        if (shooterOn && !shooterWasOn) {
-            shooterSpinUp.reset();
+        if (!gamepads.isShooterOn()) {
+            shooter.stop();
+            shooterWasOn = false;
+            return;
         }
-        shooterWasOn = shooterOn;
 
-        shooter.setPower(shooterOn ? Shooter.SHOOT_POWER : 0.0);
-        shooter.setGateOpen(shooterOn && shooterSpinUp.milliseconds() >= Shooter.SPIN_UP_MS);
+        if (!shooterWasOn) {
+            shooterSpinUp.reset();
+            shooterWasOn = true;
+        }
+        shooter.setPower(Shooter.SHOOT_POWER);
+        shooter.setGateOpen(shooterSpinUp.milliseconds() >= Shooter.SPIN_UP_MS);
     }
 
     private void updateAimControls() {
@@ -139,7 +143,8 @@ public class PedroTeleOp extends OpMode {
         }
         if (shooter != null) {
             shooter.stop();
-        } else if (intake != null) {
+        }
+        if (intake != null) {
             intake.stop();
         }
     }

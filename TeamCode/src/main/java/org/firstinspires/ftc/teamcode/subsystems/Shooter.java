@@ -58,7 +58,6 @@ public class Shooter {
 
     public void stop() {
         shooter.setPower(0);
-        intake.stop();
         closeGate();
     }
 

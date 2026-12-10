@@ -45,7 +45,7 @@ class AutoOffsets extends TuningOpMode<Vector2D> {
 
         Thread.sleep(1000);
         waitForStart();
-        //PinpointTuner.zeroPose(localizer);
+        PinpointTuner.zeroPose(localizer);
 
         List<Vector2D> points = new ArrayList<>();
         double totalHeading = 0;

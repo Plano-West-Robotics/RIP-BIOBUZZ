@@ -89,6 +89,7 @@ public class PedroAuto extends LinearOpMode {
             OpModeStorage.autonomousEndPose = follower.pose();
             follower.stop();
             shooter.stop();
+            intake.stop();
         }
     }
 
@@ -97,7 +98,10 @@ public class PedroAuto extends LinearOpMode {
     }
 
     private Command stopMechanisms() {
-        return instant(shooter::stop);
+        return instant(() -> {
+            shooter.stop();
+            intake.stop();
+        });
     }
 
     public Path path1() {
