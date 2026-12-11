@@ -20,28 +20,28 @@ import org.firstinspires.ftc.teamcode.pedro.OpModeStorage;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 
-@Autonomous(name = "PedroAuto", group = "Auto")
-public class PedroAuto extends LinearOpMode {
+@Autonomous(name = "PedroAutoBlue", group = "Auto")
+public class PedroAutoBlue extends LinearOpMode {
 
     private Follower follower;
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(56, 8, 90);
-    private final Pose path1 = poseFactory.of(7.9631, 7.1779, 180);
-    private final Pose penStrokeStart = poseFactory.of(7.9631, 7.1779, 180);
-    private final Pose penStroke = poseFactory.of(57.9054, 135.2303, 270);
-    private final Pose penStrokeThrough1 = poseFactory.of(13.6515, 25.2, 0);
-    private final Pose penStrokeThrough2 = poseFactory.of(15.2346, 41.402, 0);
-    private final Pose penStrokeThrough3 = poseFactory.of(20.3004, 57.8809, 0);
-    private final Pose penStrokeThrough4 = poseFactory.of(28.9093, 73.7383, 0);
-    private final Pose penStrokeThrough5 = poseFactory.of(36.9001, 89.6912, 0);
-    private final Pose penStrokeThrough6 = poseFactory.of(43.9048, 106.3907, 0);
-    private final Pose penStrokeThrough7 = poseFactory.of(53.18, 121.6456, 0);
-    private final Pose point3Start = poseFactory.of(57.9054, 135.2303, 270);
-    private final Pose point3 = poseFactory.of(7.614, 116.6438, 0);
+    private final Pose start = poseFactory.of(85.5, 133.5, 270);
+    private final Pose path1 = poseFactory.of(133.5369, 134.3221, 0);
+    private final Pose penStrokeStart = poseFactory.of(133.5369, 134.3221, 0);
+    private final Pose penStroke = poseFactory.of(83.5946, 6.2697, 90);
+    private final Pose penStrokeThrough1 = poseFactory.of(127.8485, 116.3, 180);
+    private final Pose penStrokeThrough2 = poseFactory.of(126.2654, 100.098, 180);
+    private final Pose penStrokeThrough3 = poseFactory.of(121.1996, 83.6191, 180);
+    private final Pose penStrokeThrough4 = poseFactory.of(112.5907, 67.7617, 180);
+    private final Pose penStrokeThrough5 = poseFactory.of(104.5999, 51.8088, 180);
+    private final Pose penStrokeThrough6 = poseFactory.of(97.5952, 35.1093, 180);
+    private final Pose penStrokeThrough7 = poseFactory.of(88.32, 19.8544, 180);
+    private final Pose point3Start = poseFactory.of(83.5946, 6.2697, 90);
+    private final Pose point3 = poseFactory.of(133.886, 24.8562, 180);
 
-    private static final boolean RED_ALLIANCE = true;
+    private static final boolean RED_ALLIANCE = false;
     private static final double INTAKE_POWER = 1.0;
 
     private Shooter shooter;
