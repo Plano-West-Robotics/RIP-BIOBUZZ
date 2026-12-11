@@ -55,8 +55,8 @@ public class PedroAutoRed extends LinearOpMode {
                 follow(follower, path1()),
                 follow(follower, penStroke()),
                 setIntakePower(0),
-                follow(follower, path3()),
                 shooter.shoot(),
+                follow(follower, path3()),
                 stopMechanisms()
         );
     }
