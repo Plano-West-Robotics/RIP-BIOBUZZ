@@ -93,8 +93,9 @@ public class PedroTeleOp extends OpMode {
             telemetry.addData("Auto-aim", "Waiting for an Auto pose");
         }
 
-        intake.setPower(gamepads.isIntakeOn() ? 1.0 : 0.0);
-        updateShooter();
+        boolean feedingShot = updateShooter();
+        boolean intakeOn = gamepads.isIntakeOn() || feedingShot;
+        intake.setPower(intakeOn ? Shooter.INTAKE_POWER : 0.0);
 
         telemetry.addData("Alliance", redAlliance ? "Red" : "Blue");
         telemetry.addData("Pose", "X %.1f  Y %.1f  Heading %.1f deg",
@@ -102,11 +103,11 @@ public class PedroTeleOp extends OpMode {
         telemetry.update();
     }
 
-    private void updateShooter() {
+    private boolean updateShooter() {
         if (!gamepads.isShooterOn()) {
             shooter.stop();
             shooterWasOn = false;
-            return;
+            return false;
         }
 
         if (!shooterWasOn) {
@@ -114,7 +115,9 @@ public class PedroTeleOp extends OpMode {
             shooterWasOn = true;
         }
         shooter.setPower(Shooter.SHOOT_POWER);
-        shooter.setGateOpen(shooterSpinUp.milliseconds() >= Shooter.SPIN_UP_MS);
+        boolean readyToFeed = shooterSpinUp.milliseconds() >= Shooter.SPIN_UP_MS;
+        shooter.setGateOpen(readyToFeed);
+        return readyToFeed;
     }
 
     private void updateAimControls() {

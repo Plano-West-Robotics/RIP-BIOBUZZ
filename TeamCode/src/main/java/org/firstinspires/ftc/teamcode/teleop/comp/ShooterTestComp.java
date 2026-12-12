@@ -14,15 +14,12 @@ public class ShooterTestComp extends OpMode {
     public void init() {
         shooter = hardwareMap.get(DcMotorEx.class, "shooter");
         shooter.setPower(0);
-        telemetry.addLine("Hold Circle to run the shooter.");
     }
 
     @Override
     public void loop() {
         double power = gamepad1.b ? Shooter.SHOOT_POWER : 0.0;
         shooter.setPower(power);
-        telemetry.addData("Shooter power", power);
-        telemetry.update();
     }
 
     @Override

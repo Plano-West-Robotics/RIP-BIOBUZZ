@@ -1,6 +1,9 @@
 package org.firstinspires.ftc.teamcode.teleop.comp;
 
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.util.ElapsedTime;
+
+import org.firstinspires.ftc.teamcode.core.control.Gamepads;
 import org.firstinspires.ftc.teamcode.subsystems.FieldCentricDrive;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
@@ -8,12 +11,15 @@ import org.firstinspires.ftc.teamcode.teleop.BaseTeleOp;
 
 @TeleOp(name = "BIOBUZZ Mecanum Starter", group = "COMP")
 public class MainComp extends BaseTeleOp {
+    private final ElapsedTime shooterSpinUp = new ElapsedTime();
+    private boolean shooterWasOn;
     private FieldCentricDrive drive;
     private Intake intake;
     private Shooter shooter;
 
     @Override
     public void setup() {
+        gamepads = new Gamepads(gamepad1, false);
         drive = new FieldCentricDrive(hardware);
         intake = new Intake(hardwareMap);
         shooter = new Shooter(hardwareMap, intake);
@@ -28,8 +34,18 @@ public class MainComp extends BaseTeleOp {
     @Override
     public void run() {
         drive.update(gamepads);
-        intake.setPower(gamepads.isIntakeOn() ? 1.0 : 0.0);
-        shooter.setPower(gamepads.isShooterOn() ? Shooter.SHOOT_POWER : 0.0);
+        boolean shooterOn = gamepads.isShooterOn();
+        if (shooterOn && !shooterWasOn) {
+            shooterSpinUp.reset();
+        }
+        shooterWasOn = shooterOn;
+
+        boolean feedingShot = shooterOn && shooterSpinUp.milliseconds() >= Shooter.SPIN_UP_MS;
+        shooter.setPower(shooterOn ? Shooter.SHOOT_POWER : 0.0);
+        shooter.setGateOpen(feedingShot);
+
+        boolean intakeOn = gamepads.isIntakeOn() || feedingShot;
+        intake.setPower(intakeOn ? Shooter.INTAKE_POWER : 0.0);
     }
 
     @Override
