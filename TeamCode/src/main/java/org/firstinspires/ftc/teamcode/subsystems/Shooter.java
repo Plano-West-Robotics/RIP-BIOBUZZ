@@ -14,9 +14,9 @@ public class Shooter {
     public static double SPIN_UP_MS = 1000;
     public static double INTAKE_POWER = 1.0;
     public static double GATE_CLOSED_POSITION = 0.0;
-    public static double GATE_OPEN_POSITION = 1.0;
+    public static double GATE_OPEN_POSITION = 0.7;
 
-    public static double SHOOT_TIME_MS = 400;
+    public static double SHOOT_TIME_MS = 5000;
 
     private final DcMotorEx shooter;
     private final Servo gate;

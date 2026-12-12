@@ -7,7 +7,7 @@ public class Gamepads {
     private static final double DEADZONE = 0.05;
 
     private double forward, strafe, turn;
-    private boolean slowMode, resetPressed, resetWasPressed, intake, newIntake, intakeReverse, turretAngleUP, turretAngleDown;
+    private boolean slowMode, resetPressed, resetWasPressed, intake, newIntake, intakeReverse, turretAngleUP, turretAngleDown, gate;
 
     private boolean shooter;
     private boolean shooterWasPressed;
@@ -35,6 +35,7 @@ public class Gamepads {
         intake = gamepad1.square;
         newIntake = gamepad1.a;
         intakeReverse = gamepad1.triangle;
+        gate = gamepad1.x;
         boolean shooterPressed = gamepad1.b;
         if (shooterPressed && !shooterWasPressed) shooter = !shooter;
         shooterWasPressed = shooterPressed;
@@ -56,7 +57,7 @@ public class Gamepads {
 //    public boolean isIntakeReversed() { return intakeReverse; }
 
     public boolean isShooterOn() { return shooter; }
-
+    public boolean isGateOn() { return gate; }
     public boolean turretUpPresssed() { return turretAngleUP; }
     public boolean turretDownPressed() { return turretAngleDown; }
 
