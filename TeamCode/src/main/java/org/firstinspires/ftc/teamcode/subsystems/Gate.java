@@ -5,7 +5,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 
 public class Gate {
     private final Servo gate;
-    public static double GATE_CLOSED_POSITION = 0.0;
+    public static double GATE_CLOSED_POSITION = 0.15;
     public static double GATE_OPEN_POSITION = 0.7;
     public Gate(HardwareMap hardwareMap) {
         gate = hardwareMap.get(Servo.class, "gate");

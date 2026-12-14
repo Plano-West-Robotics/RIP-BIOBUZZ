@@ -13,7 +13,7 @@ public class Shooter {
     public static double SHOOT_POWER = 1.0;
     public static double SPIN_UP_MS = 1000;
     public static double INTAKE_POWER = 1.0;
-    public static double GATE_CLOSED_POSITION = 0.0;
+    public static double GATE_CLOSED_POSITION = 0.3;
     public static double GATE_OPEN_POSITION = 0.7;
 
     public static double SHOOT_TIME_MS = 5000;
@@ -26,20 +26,20 @@ public class Shooter {
         shooter = hardwareMap.get(DcMotorEx.class, "shooter");
         gate = hardwareMap.get(Servo.class, "gate");
         this.intake = intake;
-        closeGate();
+//        closeGate();
     }
 
     public CommandBuilder shoot() {
         return sequential(
-                instant(() -> setPower(SHOOT_POWER)),
+//                instant(() -> setPower(SHOOT_POWER)),
 
-                waitMs(SPIN_UP_MS),
-                instant(this::openGate),
+//                waitMs(SPIN_UP_MS),
+//                instant(this::openGate),
 
-                instant(() -> intake.setPower(INTAKE_POWER)),
-                waitMs(SHOOT_TIME_MS),
-                instant(() -> intake.setPower(0)),
-                instant(this::closeGate),
+//                instant(() -> intake.setPower(INTAKE_POWER)),
+//                waitMs(SHOOT_TIME_MS),
+//                instant(() -> intake.setPower(0)),
+//                instant(this::closeGate),
                 instant(() -> setPower(0))
         );
     }

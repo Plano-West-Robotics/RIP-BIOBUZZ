@@ -14,6 +14,7 @@ import org.firstinspires.ftc.teamcode.teleop.BaseTeleOp;
 public class MainComp extends BaseTeleOp {
     private final ElapsedTime shooterSpinUp = new ElapsedTime();
     private boolean shooterWasOn;
+    private boolean gateWasOpen;
     private FieldCentricDrive drive;
     private Intake intake;
     private Shooter shooter;
@@ -38,18 +39,23 @@ public class MainComp extends BaseTeleOp {
     public void run() {
         drive.update(gamepads);
         boolean shooterOn = gamepads.isShooterOn();
+        boolean gateOpen = gamepads.isGateOpen();
         if (shooterOn && !shooterWasOn) {
             shooterSpinUp.reset();
         }
         shooterWasOn = shooterOn;
-
         boolean feedingShot = shooterOn && shooterSpinUp.milliseconds() >= Shooter.SPIN_UP_MS;
         shooter.setPower(shooterOn ? Shooter.SHOOT_POWER : 0.0);
-        shooter.setGateOpen(feedingShot);
+        if (gateOpen) {
+            gate.openGate();
+        } else {
+            gate.closeGate();
+        }
 
-        if (feedingShot) {
-            intake.setPower(Shooter.INTAKE_POWER);
-        } else if (gamepad1.triangle) {
+//        if (feedingShot) {
+//            intake.setPower(Shooter.INTAKE_POWER);
+//        } else if (gamepad1.triangle) {
+        if (gamepad1.triangle) {
             intake.setPower(-Shooter.INTAKE_POWER);
         } else {
             intake.setPower(gamepads.isIntakeOn() ? Shooter.INTAKE_POWER : 0.0);
@@ -64,6 +70,9 @@ public class MainComp extends BaseTeleOp {
         }
         if (intake != null) {
             intake.stop();
+        }
+        if (gate != null) {
+            gate.closeGate();
         }
     }
 }

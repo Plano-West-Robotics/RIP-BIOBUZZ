@@ -9,9 +9,9 @@ import org.firstinspires.ftc.teamcode.subsystems.Drivetrain;
 public class Hardware {
     // Set these to match the REV Hub mounting orientation on the robot.
     private static final RevHubOrientationOnRobot.LogoFacingDirection LOGO_DIRECTION =
-            RevHubOrientationOnRobot.LogoFacingDirection.UP;
+            RevHubOrientationOnRobot.LogoFacingDirection.RIGHT;
     private static final RevHubOrientationOnRobot.UsbFacingDirection USB_DIRECTION =
-            RevHubOrientationOnRobot.UsbFacingDirection.FORWARD;
+            RevHubOrientationOnRobot.UsbFacingDirection.UP;
 
     public final Drivetrain drivetrain;
     public final IMU imu;
